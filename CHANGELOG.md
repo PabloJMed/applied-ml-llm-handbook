@@ -1,5 +1,10 @@
 # Changelog
 
+## Interview notes from a recent search (November 2026)
+
+- Alisa Liu's interview notes are now part of the core library (Overview). Each chapter's reading list links the matching section: *Alisa's book of LLMs* from chapters 5, 7, 8, 10, 11, 13, 14, 17, 18, 19 and 21, and her math notes from chapters 1, 2 and 36.
+- Chapter 36.1 adds the maths round some labs run, and a data point from her 2026 job search: round types, the rapid-fire breadth round, and how to order and time processes. Chapter 38 adds a paragraph on offers and negotiation. Chapter 35 adds her advice on ML coding and practising without AI assistance.
+
 ## Review edition: deeper derivations, full answers, frontier topics (November 2026)
 
 A critical review of the whole book, read as a junior-to-mid scientist preparing for senior interviews, found four systemic gaps: interview questions without model answers, results stated rather than derived exactly where interviewers ask "derive it", practice that could not be self-checked, and thin coverage of 2025–26 topics. This edition closes them chapter by chapter.

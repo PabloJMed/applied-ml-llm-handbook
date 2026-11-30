@@ -640,6 +640,7 @@ Keep the learning rate fixed across arms, and report mean and spread over seeds.
 - Ainslie et al., *GQA* (2023); Shazeer, *Fast Transformer Decoding: One Write-Head Is All* *You Need* (MQA, 2019).
 - Dao et al., *FlashAttention* (2022) and *FlashAttention-2* (2023).
 - Xiong et al., *On Layer Normalization in the Transformer Architecture* (2020).
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [The modern transformer LM](https://alisawuffles.notion.site/alisa-s-book-of-llms#2d17eb873605805ea70feaa44f632886) (architecture, implementation notes, parameter and FLOP accounting, attention, RMSNorm, SwiGLU, RoPE), compact notes written for interview revision.
 
 **Links:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) · [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) · [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html). Other titles above can be found by searching their title.
 

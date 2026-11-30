@@ -540,6 +540,7 @@ At batch 1 the measured speedup should peak at a moderate k and fall short of th
 - [Hugging Face quantisation overview](https://huggingface.co/docs/transformers/main/en/quantization/overview); papers: [GPTQ](https://arxiv.org/abs/2210.17323), [AWQ](https://arxiv.org/abs/2306.00978), [LLM.int8()](https://arxiv.org/abs/2208.07339), [SmoothQuant](https://arxiv.org/abs/2211.10438).
 - Chen et al., [Accelerating Large Language Model Decoding with Speculative Sampling](https://arxiv.org/abs/2302.01318) (2023): the same acceptance rule, found independently.
 - Ainslie et al., [GQA](https://arxiv.org/abs/2305.13245) (2023).
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [Inference](https://alisawuffles.notion.site/alisa-s-book-of-llms#2ed7eb87360580829d65f39c901c2ef2) (batching and packing, speculative decoding, KV cache, sampling strategies, FlashAttention), revision notes.
 
 ## Done when
 

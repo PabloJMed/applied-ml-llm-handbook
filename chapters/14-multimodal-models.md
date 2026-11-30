@@ -381,6 +381,7 @@ Use the model's patch size and merge factor. With 14-pixel patches and 2 × 2 me
 - Tian et al., "Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction" (VAR, 2024).
 - Liang et al., "Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning" (2022).
 - Links to the core papers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [Multimodality](https://alisawuffles.notion.site/alisa-s-book-of-llms#2f47eb87360580829344cb2ebcc16b84), revision notes.
 
 ## Done when
 
