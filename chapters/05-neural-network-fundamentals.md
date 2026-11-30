@@ -386,6 +386,7 @@ Each bug has a signature. Misaligned labels: the model cannot overfit a small ba
 - He et al., *Delving Deep into Rectifiers* (2015); Ioffe and Szegedy, *Batch Normalization* (2015); Srivastava et al., *Dropout* (2014).
 - He et al., *Deep Residual Learning for Image Recognition* ([arXiv:1512.03385](https://arxiv.org/abs/1512.03385)); Veit, Wilber and Belongie, *Residual Networks Behave Like Ensembles of Relatively Shallow Networks* (NeurIPS 2016).
 - Glorot and Bengio, *Understanding the difficulty of training deep feedforward neural networks* (AISTATS 2010); Santurkar et al., *How Does Batch Normalization Help Optimization?* ([arXiv:1805.11604](https://arxiv.org/abs/1805.11604)).
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [Neural net basics](https://alisawuffles.notion.site/alisa-s-book-of-llms#2d17eb873605800a9149c2c8aec7252c) (MLPs, activations, gradients, backpropagation), a compact revision sheet once this chapter is done.
 
 **Links:** [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) (Karpathy) · [3Blue1Brown: neural networks](https://www.3blue1brown.com/topics/neural-networks) · [Dive into Deep Learning](https://d2l.ai/) (free book). Other titles above can be found by searching their title.
 

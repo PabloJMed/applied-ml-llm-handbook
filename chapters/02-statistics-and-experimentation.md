@@ -624,6 +624,7 @@ With the setup in `code/ch02_check.py`: naive 0.170 points, delta method 0.198, 
 - Gutierrez and Gérardy, *Causal Inference and Uplift Modeling: A Review of the* *Literature* (2017).
 - Hernán and Robins, *Causal Inference: What If* (free online), for potential outcomes, DAGs and doubly robust estimation.
 - Miller, [Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640) (2024), for the statistics of model evaluation in 2.11.
+- Alisa Liu's math notes: [conditional probabilities](https://alisawuffles.notion.site/math-notes#3737eb87360580969c9bd88a287ec5ca), [limit theorems](https://alisawuffles.notion.site/math-notes#3737eb873605808987f4ff170f0943f8) and [statistics](https://alisawuffles.notion.site/math-notes#3737eb8736058001ba35edda77e58541) (maximum likelihood, bias and variance), as a quick review before a maths or statistics round.
 
 **Links:** [Trustworthy Online Controlled Experiments](https://experimentguide.com/) · [Evan Miller's A/B testing tools and essays](https://www.evanmiller.org/ab-testing/sample-size.html) · [Seeing Theory](https://seeing-theory.brown.edu/). Other titles above can be found by searching their title.
 

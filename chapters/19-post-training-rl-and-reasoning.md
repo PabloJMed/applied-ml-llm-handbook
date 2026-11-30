@@ -444,6 +444,7 @@ Use 10N FLOPs per training token and your measured generation tokens/s. For the 
 - Yao et al., "Your Efficient RL Framework Secretly Brings You Off-Policy RL Training" (2025); He et al., "Defeating Nondeterminism in LLM Inference" (2025).
 - Gunjal et al., "Rubrics as Rewards" (2025); Lu et al., "On-Policy Distillation" (2025).
 - Links to these papers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [GRPO](https://alisawuffles.notion.site/alisa-s-book-of-llms#2e67eb873605807a8e78d0b8a4a1b217), with [policy gradients](https://alisawuffles.notion.site/alisa-s-book-of-llms#2fe7eb87360580ae81c8ca857e5cedf7) and [PPO](https://alisawuffles.notion.site/alisa-s-book-of-llms#3107eb8736058077bac9c9ad27069800) before it, revision notes.
 
 ## Done when
 

@@ -401,6 +401,7 @@ Cumulative movement should reach about 5.8η for β₂ = 0.95 and about 31.8η f
 - Cohen et al., "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability" (2021).
 - Wortsman et al., "Small-scale proxies for large-scale Transformer training instabilities" (2023): reproduces spikes cheaply and tests the fixes.
 - Links to these papers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [Optimizers](https://alisawuffles.notion.site/alisa-s-book-of-llms#2cd7eb873605809dbe42fdfc81f81038), [Learning rate](https://alisawuffles.notion.site/alisa-s-book-of-llms#2e67eb87360580239773dcff11b7d150) and [Precision](https://alisawuffles.notion.site/alisa-s-book-of-llms#2f47eb8736058038a3c9ca7240689a57), short revision notes for this chapter.
 
 ## Done when
 

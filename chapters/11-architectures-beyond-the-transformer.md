@@ -407,6 +407,7 @@ The fixed-Δ run must give 0.787, 0.595, 0.164, 0.257 and the selective one 1.90
 - Arora et al., "Zoology: Measuring and Improving Recall in Efficient Language Models" (2023): why recall is the right test.
 - Nie et al., "Large Language Diffusion Models" (LLaDA, 2025).
 - Links to these papers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [State space models](https://alisawuffles.notion.site/alisa-s-book-of-llms#2d17eb873605804f80dfee0f622e523f), revision notes.
 
 ## Done when
 

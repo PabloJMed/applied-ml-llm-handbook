@@ -555,6 +555,7 @@ Both sides should agree for every π: −0.200 at π_ref, 0.064 for the uniform 
 - Lambert et al., "Tülu 3: Pushing Frontiers in Open Language Model Post-Training" (2024).
 - Nathan Lambert, "RLHF Book" (online).
 - Links to these papers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [policy gradients](https://alisawuffles.notion.site/alisa-s-book-of-llms#2fe7eb87360580ae81c8ca857e5cedf7), [PPO](https://alisawuffles.notion.site/alisa-s-book-of-llms#3107eb8736058077bac9c9ad27069800), [RLHF](https://alisawuffles.notion.site/alisa-s-book-of-llms#2f87eb873605805f9001da500440584a) and [DPO](https://alisawuffles.notion.site/alisa-s-book-of-llms#3107eb8736058041aa30f602184a1b4c), revision notes.
 
 ## Done when
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Interview notes from a recent search (November 2026)
+
+- Alisa Liu's interview notes are now part of the core library (Overview). Each chapter's reading list links the matching section: *Alisa's book of LLMs* from chapters 5, 7, 8, 10, 11, 13, 14, 17, 18, 19 and 21, and her math notes from chapters 1, 2 and 36.
+- New section 1.11, probability puzzles for the maths round: linearity of expectation with indicators (fixed points, coupon collector), first-step analysis (waiting for HH, gambler's ruin), symmetry (order statistics), complements and the birthday approximation, and three named problems (reservoir sampling with its proof, the secretary problem, Monty Hall). Each comes with where the idea shows up in ML work, and `code/ch01_check.py` checks every number from the closed form and by simulation. Chapter 1 gains three interview questions (flashcards 987 → 990), a puzzle drill and a timed Done-when item.
+- Chapter 36.1 adds the maths round some labs run, and a data point from her 2026 job search: round types, the rapid-fire breadth round, and how to order and time processes. Chapter 38 adds a paragraph on offers and negotiation. Chapter 35 adds her advice on ML coding and practising without AI assistance.
+
 ## Review edition: deeper derivations, full answers, frontier topics (November 2026)
 
 A critical review of the whole book, read as a junior-to-mid scientist preparing for senior interviews, found four systemic gaps: interview questions without model answers, results stated rather than derived exactly where interviewers ask "derive it", practice that could not be self-checked, and thin coverage of 2025–26 topics. This edition closes them chapter by chapter.

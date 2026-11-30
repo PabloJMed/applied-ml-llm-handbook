@@ -642,6 +642,7 @@ Items 1–5: the target times in 35.5 and 35.9 are the measure; most people reac
 - Mode or SQLBolt SQL tutorials for window-function refreshers; the documentation of the SQL dialect your target team uses.
 - scikit-learn developer guide, "Developing scikit-learn estimators".
 - *Fluent Python* (Luciano Ramalho), chapters on data classes, interfaces and protocols, for idiomatic OOP.
+- Alisa Liu, [Notes on the Industry Job Search](https://alisawuffles.github.io/blog/job-search/) (2026): ML coding was her most common round by far, PyTorch fluency is assumed, and implementing and debugging a transformer comes up so often it should be muscle memory. She also warns that you will underestimate your reliance on AI assistance unless you practise with it switched off.
 
 **Links:** [NeetCode roadmap](https://neetcode.io/roadmap) · [Tech Interview Handbook](https://www.techinterviewhandbook.org/coding-interview-prep/) · [NumPy quickstart](https://numpy.org/doc/stable/user/quickstart.html) · [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html). Other titles above can be found by searching their title.
 

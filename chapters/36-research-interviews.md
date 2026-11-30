@@ -31,8 +31,11 @@ A typical loop for an LLM research scientist (varies by lab and team):
 | Paper discussion or research presentation | 45–60 min | Depth on your work; critical reading |
 | Behavioural / collaboration | 30–45 min | Research stories, collaboration, judgement (Chapter 38) |
 | Take-home (some teams) | A few hours to a few days | End-to-end research execution and writing |
+| Maths (some labs) | 45–60 min | Probability, linear algebra and calculus, from logic and probability puzzles to derivations on paper (Chapter 1, especially 1.11; Chapter 2) |
 
 Before the loop, find out which rounds you will have, what the team works on, and read their recent papers or blog posts. Interviewers often build research-design questions around their own team's problems.
+
+**What one recent search looked like.** Alisa Liu's [notes on her 2026 industry job search](https://alisawuffles.github.io/blog/job-search/), after an NLP PhD, give a useful data point: 11 companies and 57 interviews, plus dozens of recruiter calls. Several of her observations fit this chapter. Research experience gets you the interview, but technical rounds decide it, and ML coding was the most common round. "Technical discussion" rounds came in two kinds: an extended experiment-design conversation (36.2) and rapid-fire breadth questions, such as ways to encode position, what 5D parallelism is, or how PPO differs from GRPO (Chapter 37 is the drill for those). Some labs ran a maths round: Chapter 1.11 teaches the techniques for its probability puzzles, and her [math notes](https://alisawuffles.notion.site/math-notes) add more probability, combinatorics and puzzles to practise on. On scheduling, the usual advice is to do a few processes first for practice and time the rest so offers arrive together. She adds three caveats: stamina is finite, so do not burn out before the places you care about most; headcount and which teams are hiring can matter more than your preparation; and offer deadlines are usually flexible, but some offers expire quickly, so ask how long candidates normally get.
 
 ## 36.2 The research design round
 
@@ -351,6 +354,7 @@ Item 1: a strong answer covers all six steps of 36.2 in 20 minutes and states at
 - John Schulman, "An Opinionated Guide to ML Research" (2020).
 - Simon Peyton Jones, "How to give a great research talk" and "How to write a great research paper" (talks, online).
 - The research blogs of the teams you interview with: their recent papers are the best predictor of their questions.
+- Alisa Liu, [Notes on the Industry Job Search](https://alisawuffles.github.io/blog/job-search/) (2026): one recent PhD graduate's search for research-scientist roles, with the round types, how to order and time processes, preparation, and negotiation. Her [LLM notes](https://alisawuffles.notion.site/alisa-s-book-of-llms) and [math notes](https://alisawuffles.notion.site/math-notes) are what she studied from.
 
 ## Done when
 

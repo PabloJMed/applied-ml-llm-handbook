@@ -392,6 +392,7 @@ Use the estimator 1 − C(n−c, k)/C(n, k) per problem and average over problem
 - Snell et al., "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters" (2024).
 - Chen et al., "Evaluating Large Language Models Trained on Code" (Codex, 2021), for the unbiased pass@k estimator.
 - Links to the core papers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [Scaling laws](https://alisawuffles.notion.site/alisa-s-book-of-llms#2f67eb87360580f290edfea352bbe7f4), revision notes.
 
 ## Done when
 

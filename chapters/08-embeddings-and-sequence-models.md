@@ -318,6 +318,7 @@ Expect 0.75 and 0.5 to be close to each other and better than 1.0 (raw frequency
 - Levy and Goldberg, "Neural Word Embedding as Implicit Matrix Factorization" (2014).
 - Barkan and Koenigstein, "Item2Vec: Neural Item Embedding for Collaborative Filtering" (2016).
 - Links to the papers and explainers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [RNNs](https://alisawuffles.notion.site/alisa-s-book-of-llms#33e7eb87360580c2855adff786bf513f), revision notes.
 
 ## Done when
 

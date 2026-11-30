@@ -473,6 +473,7 @@ Implement e4m3 rounding (3 mantissa bits, normals from 2⁻⁶, subnormals in st
 - Micikevicius et al., "FP8 Formats for Deep Learning" (2022).
 - Hugging Face, "The Ultra-Scale Playbook" (2025): a hands-on guide to all of the above.
 - Links to these papers are in the Key concepts section at the top of this chapter.
+- Alisa Liu's interview notes, *Alisa's book of LLMs*: [GPUs](https://alisawuffles.notion.site/alisa-s-book-of-llms#2ec7eb8736058041b513ffee83df71a2), [Precision](https://alisawuffles.notion.site/alisa-s-book-of-llms#2f47eb8736058038a3c9ca7240689a57) and [Parallelism](https://alisawuffles.notion.site/alisa-s-book-of-llms#2f47eb8736058007adf0fa9cd014bd65) (collective operations, data, pipeline and tensor parallelism), compact notes for the rapid-fire systems questions labs ask.
 
 ## Done when
 
