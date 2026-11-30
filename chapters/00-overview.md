@@ -29,7 +29,7 @@ The handbook has 48 chapters in 11 parts and six appendices. Parts I–X are the
 
 | Ch | Title | What it covers | Hours |
 |---|---|---|---|
-| 1 | The maths you actually use | Vectors, SVD and PCA, probability, MLE and MAP (squared error and ridge derived), gradients, matrix calculus and curvature (2/λ_max, condition number), entropy and KL (forward vs reverse), perplexity and bits per byte, Monte Carlo, importance sampling and the score-function trick, Jensen and the ELBO | 6–8 |
+| 1 | The maths you actually use | Vectors, SVD and PCA, probability, MLE and MAP (squared error and ridge derived), gradients, matrix calculus and curvature (2/λ_max, condition number), entropy and KL (forward vs reverse), perplexity and bits per byte, Monte Carlo, importance sampling and the score-function trick, Jensen and the ELBO, probability puzzles for the maths round | 7–9 |
 | 2 | Statistics and experimentation | Confidence intervals and the delta method, tests, power, A/B test design (triggering, A/A tests, LLM features), CUPED, multiple testing, sequential tests, causal inference (potential outcomes, DAGs, AIPW), statistics for model evaluation (pairing, Bradley–Terry, seeds), deciding under uncertainty | 6–8 |
 | 3 | ML fundamentals | Framing, bias–variance, losses, regularisation, optimisation basics, splits, leakage, calibration | 5–7 |
 | 4 | Evaluation and metrics | Classification, ranking and regression metrics, calibration, slicing, confidence intervals on metrics | 4–6 |
@@ -199,7 +199,7 @@ Loops differ by company and change often, so treat this as a map of typical roun
 
 | Loop | Typical rounds | Chapters and appendices | What "strong" looks like |
 |---|---|---|---|
-| Frontier-lab research scientist | Research design; paper discussion; research talk; coding of model components; ML depth; at some labs a maths round (probability puzzles, derivations); behavioural, including motivation for the lab's mission and safety | 34, 36, 35.9, 37, 13, 18, 19, 23, 26, 27, 38; B, D | Proposes a falsifiable experiment with baselines, a compute budget and a kill criterion; derives results such as the policy gradient or DPO on request; puts error bars on every comparison |
+| Frontier-lab research scientist | Research design; paper discussion; research talk; coding of model components; ML depth; at some labs a maths round (probability puzzles, derivations; 1.11); behavioural, including motivation for the lab's mission and safety | 34, 36, 35.9, 37, 13, 18, 19, 23, 26, 27, 38; B, D | Proposes a falsifiable experiment with baselines, a compute budget and a kill criterion; derives results such as the policy gradient or DPO on request; puts error bars on every comparison |
 | Frontier-lab research engineer (training or inference systems) | Coding, including from-scratch components and debugging a broken training loop; systems design for training or serving; performance reasoning | 6, 7, 10, 17, 21, 35, 46 (LLM and research system design); E | Back-of-the-envelope memory, FLOPs and latency numbers within a factor of two; finds bugs systematically; knows the parallelism, KV-cache and MFU trade-offs |
 | Big-tech applied scientist | ML breadth and depth; ML system design; coding (algorithms and ML); a research presentation or paper discussion; behavioural | 2, 3, 4, 40, 43, 44, 46, 35, 37, 38; E | Frames the business problem, chooses metrics and an experiment, justifies a model ladder, and goes deep on one model when pushed |
 | Big-tech ML engineer | Coding (data structures and algorithms); ML system design; ML fundamentals; behavioural | 35, 46, 42, 47, 48, 3, 4; E | Correct, tested code at speed; a design that covers serving, monitoring and data contracts; sensible capacity numbers |
@@ -241,7 +241,7 @@ Most of these are free. Each chapter's "Read next" points to specific chapters o
 Alisa Liu wrote these while interviewing for research-scientist roles after an NLP PhD in 2026. They are compact revision notes, not textbooks, so read the matching chapter first and use them to check yourself or to revise. Each chapter's reading list links the relevant sections.
 
 - [*Alisa's book of LLMs*](https://alisawuffles.notion.site/alisa-s-book-of-llms) — neural-network basics, the modern transformer and its parameter and FLOP accounting, inference, scaling laws, GPUs, precision, parallelism, other architectures, post-training (policy gradients, PPO, RLHF, GRPO, DPO) and multimodality — chapters 5, 7, 8, 10, 11, 13, 14, 17, 18, 19, 21
-- [Math notes](https://alisawuffles.notion.site/math-notes) — probability distributions, inequalities, limit theorems, combinatorics, Markov chains, classic probability puzzles and basic statistics, written for a lab's maths round, which this book does not drill — chapters 1, 2, 36
+- [Math notes](https://alisawuffles.notion.site/math-notes) — probability distributions, inequalities, limit theorems, combinatorics, Markov chains, classic probability puzzles and basic statistics, written for a lab's maths round; more practice after Chapter 1.11 — chapters 1, 2, 36
 - [Notes on the Industry Job Search](https://alisawuffles.github.io/blog/job-search/) — the round types she met, how to order and time processes, preparation and negotiation — chapters 35, 36, 38
 
 ### Papers worth reading in full

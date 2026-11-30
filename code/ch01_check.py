@@ -159,3 +159,58 @@ smooth = (clicks_ + a_hat) / (imps + a_hat + b_hat)
 top_raw, top_s = np.argsort(-raw)[:10], np.argsort(-smooth)[:10]
 print(f"fitted prior Beta({a_hat:.1f}, {b_hat:.1f}); raw top-10 with <20 impressions: {np.sum(imps[top_raw] < 20)}, "
       f"smoothed: {np.sum(imps[top_s] < 20)}; mean true CTR of raw top-10 {true_ctr[top_raw].mean():.3f}, smoothed {true_ctr[top_s].mean():.3f}")
+# 1.11 probability puzzles: each closed form, then a simulation
+import math
+rng_p = np.random.default_rng(1)
+def coupon_mean(n): return n * sum(1 / k for k in range(1, n + 1))
+def coupon_sd(n): return math.sqrt(sum((1 - (n - k + 1) / n) / ((n - k + 1) / n) ** 2 for k in range(1, n + 1)))
+sims = []
+for _ in range(20000):
+    seen, t = set(), 0
+    while len(seen) < 10: seen.add(int(rng_p.integers(10))); t += 1
+    sims.append(t)
+print(f"coupon n=10: mean {coupon_mean(10):.1f} (sim {np.mean(sims):.1f}), sd {coupon_sd(10):.1f}, P(T >= 50) sim {np.mean(np.array(sims) >= 50):.3f}; n=64: mean {coupon_mean(64):.1f}, sd {coupon_sd(64):.0f} (pi n/sqrt 6 = {math.pi*64/math.sqrt(6):.0f})")
+print(f"experts never hit by 64 tokens: {64*(63/64)**64:.1f} (n/e = {64/math.e:.1f}); empty boxes, 10 balls in 10: {10*0.9**10:.2f}")
+print(f"fixed points of a 52-card shuffle (sim mean): {np.mean([np.sum(rng_p.permutation(52) == np.arange(52)) for _ in range(20000)]):.3f}; P(none) -> 1/e = {1/math.e:.3f}")
+def wait(pat, runs=40000):
+    tot = 0
+    for _ in range(runs):
+        s, t = "", 0
+        while not s.endswith(pat): s += "H" if rng_p.random() < 0.5 else "T"; t += 1
+        tot += t
+    return tot / runs
+print(f"wait for HH: 6 (sim {wait('HH'):.2f}); HT: 4 (sim {wait('HT'):.2f})")
+def ruin(i, N, p):
+    if p == 0.5: return i / N
+    r = (1 - p) / p; return (1 - r ** i) / (1 - r ** N)
+def ruin_sim(i, N, p, runs=20000):
+    wins = 0
+    for _ in range(runs):
+        x = i
+        while 0 < x < N: x += 1 if rng_p.random() < p else -1
+        wins += x == N
+    return wins / runs
+print(f"gambler's ruin 10->20: p=0.5 {ruin(10,20,.5):.2f}, p=0.49 {ruin(10,20,.49):.2f} (sim {ruin_sim(10,20,.49):.2f}), p=0.47 {ruin(10,20,.47):.2f}; "
+      f"100->200 at 0.49 {ruin(100,200,.49):.3f}; 50->100 at 0.49 {ruin(50,100,.49):.3f}; fair duration i(N-i) = {10*10}")
+u = rng_p.random((20000, 16))
+print(f"E[max of n uniforms] = n/(n+1): n=2 {2/3:.3f} (sim {u[:, :2].max(1).mean():.3f}), n=16 {16/17:.3f} (sim {u.max(1).mean():.3f})")
+def birthday(n, N=365):
+    p = 1.0
+    for k in range(n): p *= (N - k) / N
+    return 1 - p
+print(f"birthday: 23 people {birthday(23):.3f} (approx {1-math.exp(-23*22/730):.3f}); 40 people {birthday(40):.3f} (approx {1-math.exp(-40*39/730):.3f}); "
+      f"50% point for 2^32 buckets ~ {1.1774*2**16:,.0f} items")
+def secretary(n, r): return 1 / n if r == 0 else r / n * sum(1 / (i - 1) for i in range(r + 1, n + 1))
+for n in (10, 20, 100):
+    r = max(range(1, n), key=lambda r: secretary(n, r))
+    print(f"secretary n={n}: best cutoff {r}, success {secretary(n, r):.3f}")
+counts = np.zeros(10)
+for _ in range(30000):
+    keep = list(range(3))
+    for i in range(3, 10):
+        j = int(rng_p.integers(0, i + 1))
+        if j < 3: keep[j] = i
+    counts[keep] += 1
+print("reservoir k=3 of 10, share of runs each item is kept:", np.round(counts / 30000, 2))
+doors = rng_p.integers(0, 3, (30000, 2))                   # (prize, first pick)
+print(f"Monty Hall: stay wins {np.mean(doors[:, 0] == doors[:, 1]):.3f}, switch wins {np.mean(doors[:, 0] != doors[:, 1]):.3f}")

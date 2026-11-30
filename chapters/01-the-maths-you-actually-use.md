@@ -6,7 +6,7 @@ Part I · Foundations. The maths behind the rest of the book, limited to what pr
 
 You do not need a maths degree to be a strong applied ML engineer, but you need fluent intuition for a small set of ideas, because interviewers use them to test whether you understand models or only call them. "Why cosine and not Euclidean?", "what is LoRA doing in linear-algebra terms?", "why is cross-entropy the classification loss?" all come from this chapter.
 
-The ideas fall into three groups, and the chapter takes them in that order. **Linear algebra** (1.1, 1.2, 1.7) is how data and models are represented: an embedding is a vector, a layer is a matrix, and most of what a network computes is a chain of matrix products. Similarity search, matrix factorisation, attention and LoRA are all statements about vectors and matrices. **Probability** (1.3, 1.4) is how models reason about uncertainty: it explains why a 95%-accurate fraud detector can be wrong most of the times it fires, and where training objectives and regularisers come from. **Calculus and information theory** (1.5, 1.6, 1.8) are how models learn and how we measure them: gradients drive every training step, and cross-entropy and KL divergence are the losses and penalties those steps optimise. Two closing sections collect the tools that the LLM chapters lean on hardest: **estimating expectations by sampling** (1.9: Monte Carlo, importance sampling and the score-function trick, the mathematical base of REINFORCE, PPO's ratio and every KL estimator in Chapters 18 and 19), and **Jensen's inequality and the ELBO** (1.10, behind VAEs, diffusion and the InfoNCE bound).
+The ideas fall into three groups, and the chapter takes them in that order. **Linear algebra** (1.1, 1.2, 1.7) is how data and models are represented: an embedding is a vector, a layer is a matrix, and most of what a network computes is a chain of matrix products. Similarity search, matrix factorisation, attention and LoRA are all statements about vectors and matrices. **Probability** (1.3, 1.4) is how models reason about uncertainty: it explains why a 95%-accurate fraud detector can be wrong most of the times it fires, and where training objectives and regularisers come from. **Calculus and information theory** (1.5, 1.6, 1.8) are how models learn and how we measure them: gradients drive every training step, and cross-entropy and KL divergence are the losses and penalties those steps optimise. Two closing sections collect the tools that the LLM chapters lean on hardest: **estimating expectations by sampling** (1.9: Monte Carlo, importance sampling and the score-function trick, the mathematical base of REINFORCE, PPO's ratio and every KL estimator in Chapters 18 and 19), and **Jensen's inequality and the ELBO** (1.10, behind VAEs, diffusion and the InfoNCE bound). A final section (1.11) is for the maths round some labs run: the four techniques that solve most probability puzzles, with the classic problems and where each idea reappears in ML.
 
 What an interviewer is testing with this material is rarely recall of a formula. It is whether you can *derive* the formula from something simpler in a few lines ("show that squared error is Gaussian maximum likelihood", "derive the policy gradient", "why does softmax with cross-entropy give s − y?"), and whether you can attach a number to it on the spot. The chapter is written so that each of those derivations is on the page, with a small example you can check by hand.
 
@@ -25,6 +25,7 @@ Each section starts from the question the idea answers, builds the intuition bef
 - **Hessian, sharpness and condition number**: second derivatives describe curvature; the largest eigenvalue caps the stable learning rate at 2/λ_max, and the ratio of largest to smallest sets how slowly gradient descent converges. [Hessian matrix](https://en.wikipedia.org/wiki/Hessian_matrix).
 - **Monte Carlo, importance sampling and the score-function trick**: estimate an expectation by averaging samples, reweight samples drawn from the wrong distribution, and turn the gradient of an expectation into an expectation you can sample. The base of REINFORCE, PPO and KL estimators. [Importance sampling](https://en.wikipedia.org/wiki/Importance_sampling).
 - **Jensen's inequality and the ELBO**: log of an average ≥ average of logs, which gives the evidence lower bound used to train latent-variable models. [Evidence lower bound](https://en.wikipedia.org/wiki/Evidence_lower_bound).
+- **Probability puzzle techniques**: linearity of expectation with indicators, first-step analysis, symmetry, and complements with an approximation; the toolkit for a maths round (1.11). [Coupon collector's problem](https://en.wikipedia.org/wiki/Coupon_collector%27s_problem).
 - **Whole-subject reference**: [Mathematics for Machine Learning](https://mml-book.github.io/) (Deisenroth, Faisal and Ong), free online.
 
 ## 1.1 Vectors, dot products and cosine similarity
@@ -475,6 +476,107 @@ The gap is exactly a KL divergence: log p(x) − ELBO = KL(q(z) ‖ p(z | x)). S
 
 **Where it shows up.** A **VAE** maximises the ELBO with an encoder network for q(z | x), written as a reconstruction term minus KL(q(z | x) ‖ p(z)): that KL is the "keep the latent close to the prior" term in 1.6. **Diffusion models** are trained on an ELBO over the chain of noisy latents, which simplifies to the familiar noise-prediction loss (Chapter 14.6). The **EM algorithm** alternates between setting q to the posterior and maximising the ELBO over parameters. And the **InfoNCE** contrastive loss is a lower bound on mutual information obtained by a related argument (Chapter 29.2).
 
+## 1.11 Probability puzzles for the maths round
+
+Some labs and quantitative teams run a maths round: 45–60 minutes of probability puzzles and short derivations on paper, with no code. The puzzles look like brainteasers, but the round tests something specific. Can you turn a vague question into a random variable, pick the technique that makes it tractable, and check the answer before you commit? Most classic puzzles yield to one of four techniques: **linearity of expectation**, **first-step analysis**, **symmetry**, and **complements with an approximation**. The section takes the techniques in turn, with the standard puzzle for each and where the same idea shows up in ML work. It ends with three named problems that interviewers like because they have short, exact answers: reservoir sampling, the secretary problem and Monty Hall.
+
+Every number here is checked twice in `code/ch01_check.py`, once from the closed form and once by simulation. That is also the habit to show in the round: when a closed form is in doubt, say how you would simulate it.
+
+### Linearity of expectation: count with indicators
+
+**The idea.** To find the expected number of things that happen, write the count as a sum of indicator variables, one per thing (1 if it happens, 0 if not), and add their probabilities. Expectation is linear whether or not the indicators are independent, which is what makes this work on problems where the joint distribution is hopeless.
+
+**Fixed points.** Shuffle a deck of n cards. How many cards do you expect to stay in their original position? Let Iⱼ = 1 if card j stays put. P(Iⱼ = 1) = 1/n, so E[Σ Iⱼ] = n × 1/n = **1**, for any n. The events are dependent (if n − 1 cards are fixed, the last one is too), and it does not matter. A related fact worth knowing: the probability that no card stays put tends to 1/e ≈ 0.368.
+
+**Coupon collector.** Each draw gives one of n equally likely types. How many draws until you have seen every type? Split the wait into stages. Once you hold k − 1 types, each draw is new with probability (n − k + 1)/n, so that stage takes a geometric number of draws with mean n/(n − k + 1). Adding the stages:
+
+$$
+E[T] = \sum_{k=1}^{n} \frac{n}{n-k+1} = n\,H_n \approx n \ln n + 0.577\,n
+$$
+
+Hₙ = 1 + 1/2 + … + 1/n is the n-th harmonic number. For n = 10 the answer is 29.3 draws, with a standard deviation of 11.2, so the tail is long: about 5% of runs need 50 draws or more. For n = 64 it is 303.6.
+
+**Where it shows up.** How many random prompts until every one of 64 experts in a mixture-of-experts layer has received a token? How many samples until every class appears in a batch? How many random seeds until every data shard has been visited? These are all coupon-collector questions, and the n ln n answer is why "sample until everything is covered" costs far more than n.
+
+### First-step analysis: condition on what happens next
+
+**The idea.** For an expected waiting time or a probability of ending in some state, define the unknown for every state of the process. Condition on the first step, and write one equation per state. This is the Bellman equation of reinforcement learning in its simplest form: the value of a state is the immediate cost plus the expected value of the next state.
+
+**Waiting for HH.** Flip a fair coin until you see two heads in a row. Let a be the expected number of further flips from the start (or just after a tail), and b the expected number after a single head. Then
+
+$$
+a = 1 + \frac{1}{2}b + \frac{1}{2}a, \qquad b = 1 + \frac{1}{2}\cdot 0 + \frac{1}{2}a
+$$
+
+Solving gives b = 4 and a = **6**. Waiting for HT instead takes only **4**. After a head, a tail ends the game, and a head just keeps you one step away, so you never fall back to the start. Interviewers ask both, because the asymmetry surprises people who think "every pair of flips has probability 1/4, so the wait is 4".
+
+**Gambler's ruin.** You start with i pounds and bet £1 at a time, winning each bet with probability p. You stop at 0 or at N. Let P(i) be the probability of reaching N. First-step analysis gives P(i) = p·P(i + 1) + (1 − p)·P(i − 1), with P(0) = 0 and P(N) = 1. For a fair game the solution is a straight line, P(i) = i/N. For p ≠ 1/2, with r = (1 − p)/p:
+
+$$
+P(i) = \frac{1 - r^{\,i}}{1 - r^{\,N}}
+$$
+
+Starting at 10 with a target of 20: a fair game gives 0.50, p = 0.49 gives 0.40, and p = 0.47 gives 0.23. Scale the stakes down, starting at 100 with a target of 200 at p = 0.49, and the chance of doubling falls to 0.018. A small per-step edge compounds over a long game. The expected length of a fair game is i(N − i), which is 100 bets from 10 with a target of 20.
+
+**Where it shows up.** Any expected hitting time in a Markov chain: the expected number of steps for a random-walk agent to reach a goal, or the chance that a noisy improvement survives many rounds of selection. The structure is also exactly the bootstrapped value targets of temporal-difference learning, which reappear in GAE (Chapter 18).
+
+### Symmetry: find the answer that cannot depend on labels
+
+**The idea.** If nothing in the problem distinguishes two outcomes, they have the same probability. Symmetry often replaces a long calculation with one line.
+
+**The maximum of n uniforms.** Draw n independent values from Uniform(0, 1). The n values cut the interval into n + 1 gaps, and by symmetry each gap has the same expected length, 1/(n + 1). So the expected maximum is n/(n + 1), and the expected minimum is 1/(n + 1): 2/3 for two draws and 16/17 for sixteen. The same argument gives every order statistic.
+
+**Where it shows up.** Best-of-n sampling and the winner's curse. The best of n draws is biased upwards by the selection alone, and the bias grows with n (Chapter 34.6 quantifies it for Gaussian noise across seeds). It is also why a leaderboard's top entry is optimistic (Chapter 23.7).
+
+### Complements and approximations: the birthday problem
+
+**The idea.** "At least one" is hard to compute directly and easy to compute through its complement, "none". When the answer is a product of many factors close to 1, take logs and use 1 − x ≈ e⁻ˣ.
+
+**Birthdays.** With n people and 365 equally likely birthdays, the probability that all birthdays differ is the product of (365 − k)/365 for k = 0, …, n − 1. For n = 23 that product is 0.493, so the probability of a shared birthday is **0.507**. Taking logs gives the approximation:
+
+$$
+P(\mathrm{collision}) \approx 1 - \exp\!\left(-\frac{n(n-1)}{2N}\right)
+$$
+
+This gives 0.500 for n = 23 and N = 365. Setting it to one half gives n ≈ 1.18 √N. Collisions become likely at the square root of the space, not at a fraction of it.
+
+**Where it shows up.** Hash collisions in feature hashing and in embedding tables at scale (Chapter 43.12): with 2³² buckets, a collision is more likely than not after only about 77,000 distinct items. It also explains why MinHash signatures need enough bits (Chapter 16.5), and why a sample of a few thousand documents from a heavily duplicated corpus already contains duplicate pairs.
+
+### Three named problems
+
+**Reservoir sampling.** A stream of unknown length passes once. Keep a uniformly random sample of k items in O(k) memory. Keep the first k items. When item i arrives (counting from 1), draw j uniformly from 1, …, i, and if j ≤ k, replace the j-th kept item with it.
+
+```python
+import random
+
+def reservoir(stream, k, rng=random):
+    keep = []
+    for i, x in enumerate(stream, 1):
+        if i <= k:
+            keep.append(x)
+        else:
+            j = rng.randint(1, i)          # uniform on 1..i
+            if j <= k:
+                keep[j - 1] = x
+    return keep
+```
+
+The proof is an induction the interviewer will ask for. After i items, every item seen so far is kept with probability k/i. Item i + 1 enters with probability k/(i + 1). An item already kept survives the step unless the new item enters and lands on its slot, which happens with probability k/(i + 1) × 1/k = 1/(i + 1). So it is kept with probability k/i × i/(i + 1) = k/(i + 1). Simulating with ten items and k = 3, every item is kept 30% of the time. Where it shows up: sampling evaluation examples or training documents from a stream too large to hold or count, such as logs or crawls.
+
+**The secretary problem.** n candidates arrive in random order. After each one you must accept or reject them for good, and you win only if you accept the best of all n. The optimal rule is to reject the first r candidates outright, then accept the first one better than all of them. With cutoff r, the probability of choosing the best is r/n times the sum of 1/(i − 1) over i = r + 1, …, n. That is maximised near r = n/e, where it approaches 1/e ≈ 0.368. For n = 100 the best cutoff is 37 and the success probability 0.371; for n = 10 it is 3, with probability 0.399. The lesson carries over to sequential decisions: spend a fixed share of the budget observing before committing, the same shape as explore-then-exploit in bandits (Chapter 43.8).
+
+**Monty Hall.** A prize is behind one of three doors. You pick one; the host, who knows where the prize is, opens another door that hides nothing; you may switch. Switching wins with probability **2/3**. Your first pick is right with probability 1/3. The host's action is guaranteed whatever you picked, so it gives no information about your door, and the remaining 2/3 moves to the one door left closed. The general lesson, and the reason it is asked, is to condition on how the evidence was generated, not only on what you saw: the same Bayes'-rule discipline as 1.3.
+
+### How to work a puzzle in the round
+
+1. **Define the random variable** you are asked about, out loud, before any algebra.
+2. **Name the technique.** Is it a count (indicators)? A process with states (first step)? Unlabelled outcomes (symmetry)? An "at least one" (complement)?
+3. **Solve a tiny case by hand,** such as n = 2 or three coin flips, and check that your formula matches it.
+4. **Check the extremes.** p = 1/2 should give the symmetric answer, and as n → ∞ the limit should make sense.
+5. **Offer a simulation** of a few lines as the independent check you would run with a laptop. Interviewers credit it, and it is often how they check your answer.
+
+For more puzzles in the same families, Alisa Liu's [math notes](https://alisawuffles.notion.site/math-notes#3737eb8736058088a582d31738bed139), written for a lab's maths round, add path counting, throwing balls into bins, the longest run of heads, and information-theoretic puzzles.
+
 ## Pitfalls
 
 - **Ignoring base rates** when reading a classifier's flags.
@@ -487,6 +589,7 @@ The gap is exactly a KL divergence: log p(x) − ELBO = KL(q(z) ‖ p(z | x)). S
 - **A learning rate above 2/λ_max** in the stiffest direction: the loss oscillates and then diverges, however good the rest of the setup.
 - **Policy gradients without a baseline,** or importance weights without clipping: unbiased on paper, unusable in practice because of the variance.
 - **Comparing per-token losses or perplexities across tokenizers;** use bits per byte on the same text.
+- **Assuming independence to use linearity of expectation,** or refusing to use it because the events are dependent: linearity needs neither.
 
 ## Interview questions
 
@@ -519,6 +622,12 @@ The gap is exactly a KL divergence: log p(x) − ELBO = KL(q(z) ‖ p(z | x)). S
 **14. [S] What is the ELBO, and what is the gap between it and the log-likelihood?** For a latent-variable model, log p(x) = log E_q[p(x, z)/q(z)] ≥ E_q[log p(x, z)/q(z)] by Jensen's inequality, for any q; that lower bound is the ELBO, and the gap is exactly KL(q(z) ‖ p(z | x)). In the two-state example of 1.10, log p(x) = −0.693, the ELBO with a uniform q is −0.916, and the gap of 0.223 nats equals that KL; with q equal to the posterior the bound is tight. VAEs, diffusion models and EM all optimise it. Follow-up: "why do VAEs use the reparameterisation trick rather than the score-function estimator?" z is continuous and the decoder is differentiable, so writing z = μ + σε lets gradients flow through the sample with much lower variance than REINFORCE.
 
 **15. [B] Why is PCA computed from the SVD of the centred data matrix?** If X is centred and X = UΣVᵀ, then the covariance XᵀX/(n − 1) = VΣ²Vᵀ/(n − 1): the right singular vectors are the principal components and σᵢ²/(n − 1) are the variances along them. Using the SVD avoids forming XᵀX, which squares the condition number and loses precision. Forgetting to centre makes the first component point at the mean of the data. Follow-up: "how many components do you keep?" Enough to explain a chosen share of variance (say 90–95%), or the elbow of the scree plot, checked against the downstream task.
+
+**16. [I] How many tokens, routed uniformly at random, until every one of 64 experts has received at least one?** The coupon collector: once k − 1 experts have been hit, the next new one takes a geometric wait with mean n/(n − k + 1), so E[T] = n·Hₙ = 64 × 4.744 ≈ 304 tokens, about n ln n + 0.577n. The tail is long: the standard deviation is about 80 here (πn/√6 ≈ 82 for large n), so "every expert hit" can take well over the mean. Trade-off: real routers are not uniform, and skew makes the wait far longer, which is one way to see why load-balancing losses matter (Chapter 11.2). Follow-up: "expected number of experts never hit by 64 tokens?" By linearity, 64 × (63/64)⁶⁴ ≈ 23.4, about n/e.
+
+**17. [I] Expected flips of a fair coin until two heads in a row? And until heads then tails?** First-step analysis: let a be the expected wait from the start and b after one head; a = 1 + b/2 + a/2 and b = 1 + a/2, so b = 4 and a = 6 for HH. For HT the answer is 4: after a head, a tail ends it and another head leaves you still one step away, so you never fall back to the start. The trap is answering 4 for both because each pair has probability 1/4. Follow-up: "simulate it": a ten-line loop gives 6.03 and 4.01 over 40,000 runs.
+
+**18. [S] Sample k items uniformly from a stream of unknown length in one pass. Prove your method is uniform.** Reservoir sampling: keep the first k; replace a random kept item with item i with probability k/i. By induction, after i items each is kept with probability k/i; the next item enters with probability k/(i + 1), and a kept item is evicted with probability k/(i + 1) × 1/k = 1/(i + 1), so it survives with k/i × i/(i + 1) = k/(i + 1). Cost: O(k) memory, one random draw per item; for very long streams skip ahead with Algorithm L, which draws how many items to skip instead of one draw per item. When not to: if the stream can be counted or stored, a direct sample without replacement is simpler. Follow-up: "weighted version?" Keep the k items with the largest u^(1/w) (Efraimidis–Spirakis).
 
 ## Practice
 
@@ -588,6 +697,14 @@ An optional extension with real models: download a small base model and a fully 
 
 </details>
 
+9. **Puzzle drill.** Work these on paper, then check each one with a simulation of a few lines: (a) the expected number of empty boxes when 10 balls go into 10 boxes at random; (b) the probability that two of 40 people share a birthday, exactly and with the exponential approximation; (c) the probability of doubling your money from 50 to 100 at p = 0.49 per £1 bet; (d) the success probability of the secretary rule for n = 20, at the best cutoff.
+
+<details><summary>Hint and expected result</summary>
+
+(a) Indicators: 10 × (9/10)¹⁰ ≈ 3.49. (b) Complement: 0.891 exact, 0.882 approximate. (c) Gambler's ruin with r = 0.51/0.49: 0.119, against 0.5 for a fair game. (d) The best cutoff is 7, with success probability 0.384. If a simulation disagrees with your formula, trust neither until you find out why; usually it is an off-by-one in the cutoff or in the number of factors.
+
+</details>
+
 ## Read next
 
 - *Mathematics for Machine Learning* (Deisenroth, Faisal and Ong, free online): chapters on linear algebra, matrix decompositions, probability and continuous optimisation.
@@ -596,7 +713,7 @@ An optional extension with real models: download a small base model and a fully 
 - Gilbert Strang's linear algebra lectures (MIT OpenCourseWare), for SVD in depth.
 - Sutton and Barto, *Reinforcement Learning: An Introduction* (2nd ed., free online), chapter 13, for the policy-gradient theorem and baselines.
 - Aghajanyan, Zettlemoyer and Gupta, [Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning](https://arxiv.org/abs/2012.13255) (2020), the evidence behind LoRA's bet.
-- Alisa Liu's [math notes](https://alisawuffles.notion.site/math-notes), written for a lab's maths round: [distributions](https://alisawuffles.notion.site/math-notes#3737eb87360580b3b555e3c616713286), [inequalities](https://alisawuffles.notion.site/math-notes#3737eb873605805fb016e21dbc5931a0), [limit theorems](https://alisawuffles.notion.site/math-notes#3737eb873605808987f4ff170f0943f8), [combinatorics](https://alisawuffles.notion.site/math-notes#3737eb87360580539aa3d76f38511e57), [Markov chains](https://alisawuffles.notion.site/math-notes#3737eb873605809498dbf3714e119c5c) and the classic [puzzles](https://alisawuffles.notion.site/math-notes#3737eb8736058088a582d31738bed139) (gambler's ruin, coupon collector, reservoir sampling, the secretary problem). Probability puzzles are not covered in this book, so use them before a round that includes maths. Her LLM notes' [Mathy things](https://alisawuffles.notion.site/alisa-s-book-of-llms#2e97eb873605808eaccef0dd14a6d040) section (information theory, numerical stability, gradients through sampling) is a compact second pass on 1.6–1.9.
+- Alisa Liu's [math notes](https://alisawuffles.notion.site/math-notes), written for a lab's maths round: [distributions](https://alisawuffles.notion.site/math-notes#3737eb87360580b3b555e3c616713286), [inequalities](https://alisawuffles.notion.site/math-notes#3737eb873605805fb016e21dbc5931a0), [limit theorems](https://alisawuffles.notion.site/math-notes#3737eb873605808987f4ff170f0943f8), [combinatorics](https://alisawuffles.notion.site/math-notes#3737eb87360580539aa3d76f38511e57), [Markov chains](https://alisawuffles.notion.site/math-notes#3737eb873605809498dbf3714e119c5c) and the classic [puzzles](https://alisawuffles.notion.site/math-notes#3737eb8736058088a582d31738bed139) (gambler's ruin, coupon collector, reservoir sampling, the secretary problem). Section 1.11 teaches the techniques; her notes add more puzzles to practise on. Her LLM notes' [Mathy things](https://alisawuffles.notion.site/alisa-s-book-of-llms#2e97eb873605808eaccef0dd14a6d040) section (information theory, numerical stability, gradients through sampling) is a compact second pass on 1.6–1.9.
 
 **Free online:** [Mathematics for Machine Learning](https://mml-book.github.io/) · [3Blue1Brown: linear algebra](https://www.3blue1brown.com/topics/linear-algebra) · [3Blue1Brown: neural networks and backpropagation](https://www.3blue1brown.com/topics/neural-networks) · [Sutton and Barto](http://incompleteideas.net/book/the-book-2nd.html). Book titles above can be found by searching their title.
 
@@ -611,6 +728,7 @@ An optional extension with real models: download a small base model and a fully 
 - Without notes, derive the policy gradient with the log-derivative trick and show that a constant baseline does not bias it, in 5 minutes.
 - Compute bits per byte for 2.3 nats per token at 4.8 bytes per token: answer 0.691.
 - Derive the ELBO with Jensen's inequality and name the gap: KL(q(z) ‖ p(z | x)).
+- In 10 minutes, without notes: the expected wait for HH (6), the coupon collector for n = 10 (29.3), the fair gambler's ruin from 10 to 20 (0.5), the birthday probability for 23 people (0.507), and the reservoir-sampling proof.
 
 ---
 
